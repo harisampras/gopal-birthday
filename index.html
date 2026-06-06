@@ -1,0 +1,2104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For Gopal 🤍</title>
+
+    <!-- Navigation Menu -->
+    <div class="nav-trigger" id="navTrigger" title="Open Memories">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 6H20M4 12H20M4 18H20" stroke="#8B6F5A" stroke-width="2" stroke-linecap="round" />
+        </svg>
+    </div>
+
+    <div class="nav-overlay" id="navOverlay"></div>
+
+    <div class="nav-panel" id="navPanel">
+        <button class="nav-close" id="navClose">✕</button>
+        <div class="nav-header">Our Story</div>
+        <ul class="nav-list">
+            <li class="nav-item" onclick="jumpToScene(2)"><span>🌸</span> Password Scene</li>
+            <li class="nav-item" onclick="jumpToScene(3)"><span>📮</span> London Mailbox</li>
+            <li class="nav-item" onclick="jumpToScene(4)"><span>🌷</span> Blooming Flowers</li>
+            <li class="nav-item" onclick="jumpToScene(5)"><span>💌</span> Birthday Letter</li>
+            <li class="nav-item" onclick="jumpToScene(6)"><span>🎂</span> Birthday Cake</li>
+            <li class="nav-item" onclick="jumpToScene(7)"><span>📸</span> Memory Garden</li>
+            <li class="nav-item" onclick="jumpToScene(8)"><span>🤍</span> Final Message</li>
+        </ul>
+        <div class="nav-footer">
+            <div class="nav-footer-title">♡ Scrapbook</div>
+            <ul class="nav-footer-list">
+                <li>• Password</li>
+                <li>• Mailbox</li>
+                <li>• Letter</li>
+                <li>• Cake</li>
+                <li>• Memories</li>
+                <li>• Ending</li>
+            </ul>
+        </div>
+    </div>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;1,400&family=Lora:ital@0;1&display=swap"
+        rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --ivory: #F8F3EA;
+            --cream: #F2EAD8;
+            --blush: #E8C5BE;
+            --dusty-pink: #D4A0A0;
+            --rose: #C27B7B;
+            --sage: #9BAE9A;
+            --gold: #C9A84C;
+            --warm-white: #FDF7F0;
+            --deep-cream: #EDE3D4;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #000;
+            font-family: 'Cormorant Garamond', serif;
+            cursor: default;
+        }
+
+        /* ── SCENE SYSTEM ── */
+        .scene {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 1.2s ease;
+            z-index: 1;
+        }
+
+        .scene.active {
+            opacity: 1;
+            pointer-events: all;
+            z-index: 10;
+        }
+
+        .scene.fade-out {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 1.5s ease;
+        }
+
+        /* ── SCENE 1 — INTRO ── */
+        #scene1 {
+            background: #000;
+            flex-direction: column;
+            text-align: center;
+            gap: 20px;
+        }
+
+        #scene1 .title-name {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(3rem, 10vw, 6rem);
+            color: var(--cream);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 2s ease, transform 2s ease;
+            letter-spacing: 2px;
+        }
+
+        #scene1 .subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: clamp(1rem, 3.5vw, 1.4rem);
+            color: rgba(248, 243, 234, 0.6);
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 2s ease 0.8s, transform 2s ease 0.8s;
+            letter-spacing: 3px;
+        }
+
+        #scene1.active .title-name,
+        #scene1.active .subtitle {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ── PETAL CANVAS ── */
+        #petalCanvas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        /* ── SCENE 2 — PASSWORD ── */
+        #scene2 {
+            background: radial-gradient(ellipse at center, #F2EAD8 0%, #E8DBC9 60%, #D9CEBC 100%);
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .envelope-wrap {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .envelope {
+            width: min(340px, 88vw);
+            cursor: pointer;
+            position: relative;
+            filter: drop-shadow(0 8px 30px rgba(150, 120, 90, 0.2));
+            transition: transform 0.3s ease;
+        }
+
+        .envelope:hover {
+            transform: scale(1.02);
+        }
+
+        .env-body {
+            width: 100%;
+            padding-top: 60%;
+            background: linear-gradient(160deg, #F5ECD8 0%, #EDE0C8 100%);
+            border-radius: 4px 4px 10px 10px;
+            position: relative;
+            border: 1px solid rgba(180, 150, 110, 0.3);
+        }
+
+        .env-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 55%;
+            background: linear-gradient(160deg, #EDE0C8 0%, #E5D8C0 100%);
+            clip-path: polygon(0 0, 50% 65%, 100% 0);
+            border-radius: 4px 4px 0 0;
+            transform-origin: top center;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(180, 150, 110, 0.3);
+        }
+
+        .env-flap.open {
+            transform: rotateX(180deg);
+        }
+
+        .env-left {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 52%;
+            height: 100%;
+            background: linear-gradient(135deg, #EDE0C8 0%, #E0D0B4 100%);
+            clip-path: polygon(0 0, 100% 50%, 0 100%);
+        }
+
+        .env-right {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 52%;
+            height: 100%;
+            background: linear-gradient(225deg, #EDE0C8 0%, #E0D0B4 100%);
+            clip-path: polygon(100% 0, 0 50%, 100% 100%);
+        }
+
+        .env-bottom {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 55%;
+            background: linear-gradient(0deg, #E5D8C0 0%, #EDE0C8 100%);
+            clip-path: polygon(0 100%, 50% 35%, 100% 100%);
+        }
+
+        .env-wax {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.4rem;
+            z-index: 2;
+        }
+
+        .env-hint {
+            margin-top: 24px;
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(1.3rem, 4vw, 1.8rem);
+            color: #8B6F5A;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+            text-align: center;
+        }
+
+        .env-hint.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .pw-input-wrap {
+            margin-top: 20px;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.8s ease 0.3s, transform 0.8s ease 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .pw-input-wrap.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .pw-input {
+            background: transparent;
+            border: none;
+            border-bottom: 1.5px solid rgba(139, 111, 90, 0.5);
+            outline: none;
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.6rem;
+            color: #6B4F3A;
+            text-align: center;
+            width: 220px;
+            padding: 6px 0;
+            letter-spacing: 2px;
+        }
+
+        .pw-input::placeholder {
+            color: rgba(139, 111, 90, 0.4);
+            font-size: 1.2rem;
+        }
+
+        .pw-error {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 0.9rem;
+            color: var(--rose);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            text-align: center;
+        }
+
+        .pw-error.show {
+            opacity: 1;
+        }
+
+        .pw-enter-hint {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 0.8rem;
+            color: rgba(139, 111, 90, 0.5);
+            letter-spacing: 1px;
+        }
+
+        /* ── SCENE 3 — MAILBOX ── */
+        #scene3 {
+            background: radial-gradient(ellipse at 50% 80%, #E8DDD0 0%, #F0E8DA 40%, #F8F3EA 100%);
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            padding-bottom: 6vh;
+        }
+
+        .scene3-ground {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 35%;
+            background: linear-gradient(0deg, #C8D9C4 0%, #D4E2CF 30%, transparent 100%);
+            opacity: 0.6;
+        }
+
+        .scene3-sky {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 50% 0%, rgba(220, 200, 180, 0.3) 0%, transparent 60%);
+        }
+
+        .mailbox-svg-wrap {
+            position: relative;
+            z-index: 2;
+            cursor: pointer;
+            animation: floatMailbox 4s ease-in-out infinite;
+            filter: drop-shadow(0 15px 30px rgba(100, 80, 60, 0.15));
+        }
+
+        @keyframes floatMailbox {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        .mailbox-svg-wrap:hover {
+            filter: drop-shadow(0 20px 40px rgba(100, 80, 60, 0.25));
+        }
+
+        .mailbox-tap-hint {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(1.2rem, 4vw, 1.6rem);
+            color: #8B6F5A;
+            margin-top: 18px;
+            opacity: 0.8;
+            text-align: center;
+            animation: breathe 2.5s ease-in-out infinite;
+            position: relative;
+            z-index: 2;
+        }
+
+        @keyframes breathe {
+
+            0%,
+            100% {
+                opacity: 0.5;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        /* Leaf animations */
+        .leaf {
+            position: absolute;
+            width: 10px;
+            height: 14px;
+            background: var(--sage);
+            border-radius: 50% 0;
+            opacity: 0.7;
+            animation: leafSway 3s ease-in-out infinite;
+            transform-origin: bottom center;
+        }
+
+        @keyframes leafSway {
+
+            0%,
+            100% {
+                transform: rotate(-8deg);
+            }
+
+            50% {
+                transform: rotate(8deg);
+            }
+        }
+
+        /* ── SCENE 4 — FLOWER BLOOM ── */
+        #scene4 {
+            background: radial-gradient(ellipse at 50% 80%, #E8DDD0 0%, #F0E8DA 40%, #F8F3EA 100%);
+            overflow: hidden;
+        }
+
+        #flowerCanvas {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+        }
+
+        .tap-flower-hint {
+            position: absolute;
+            bottom: 12vh;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(1.3rem, 4vw, 1.8rem);
+            color: #8B6F5A;
+            opacity: 0;
+            transition: opacity 1s ease;
+            z-index: 20;
+            pointer-events: none;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        #glowFlower {
+            position: absolute;
+            z-index: 15;
+            cursor: pointer;
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0);
+            transition: opacity 1.5s ease, transform 1.5s ease;
+            animation: glowPulse 2s ease-in-out infinite;
+            left: 50%;
+            top: 50%;
+        }
+
+        #glowFlower.visible {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        @keyframes glowPulse {
+
+            0%,
+            100% {
+                filter: drop-shadow(0 0 8px rgba(210, 170, 130, 0.6));
+            }
+
+            50% {
+                filter: drop-shadow(0 0 20px rgba(210, 170, 130, 1)) drop-shadow(0 0 40px rgba(210, 170, 130, 0.4));
+            }
+        }
+
+        /* ── SCENE 5 — LETTER ── */
+        #scene5 {
+            background: radial-gradient(ellipse at center, #F2EAD8 0%, #EDE3D4 60%, #E8DBCA 100%);
+            overflow-y: auto;
+            align-items: flex-start;
+            padding: 40px 20px 100px;
+            scrollbar-width: none;
+        }
+
+        @media (max-width: 600px) {
+            #scene5 {
+                padding-bottom: 200px;
+            }
+        }
+
+        #scene5::-webkit-scrollbar {
+            display: none;
+        }
+
+        .letter-paper {
+            position: relative;
+            background: linear-gradient(160deg, #FDFAF4 0%, #F8F2E6 100%);
+            border-radius: 3px;
+            width: min(640px, 92vw);
+            margin: 0 auto;
+            padding: clamp(28px, 6vw, 52px) clamp(24px, 6vw, 52px);
+            box-shadow: 0 4px 40px rgba(120, 90, 60, 0.12), 0 1px 4px rgba(120, 90, 60, 0.1);
+            border: 1px solid rgba(200, 175, 145, 0.3);
+            transform: translateY(60px) scale(0.95);
+            opacity: 0;
+            transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.3, 1), opacity 1.2s ease;
+        }
+
+        .letter-paper.unfolded {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+        }
+
+        .letter-paper::before {
+            content: '';
+            position: absolute;
+            left: 60px;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: linear-gradient(0deg, transparent, rgba(210, 170, 140, 0.25) 10%, rgba(210, 170, 140, 0.25) 90%, transparent);
+        }
+
+        .letter-lines {
+            position: absolute;
+            inset: 0;
+            background-image: repeating-linear-gradient(transparent,
+                    transparent 31px,
+                    rgba(200, 175, 145, 0.1) 31px,
+                    rgba(200, 175, 145, 0.1) 32px);
+            border-radius: 3px;
+            pointer-events: none;
+        }
+
+        .letter-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(1.8rem, 5vw, 2.8rem);
+            color: #7B5A4A;
+            text-align: center;
+            margin-bottom: 28px;
+            line-height: 1.3;
+        }
+
+        .letter-body {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1rem, 2.5vw, 1.15rem);
+            line-height: 2;
+            color: #5A4232;
+            white-space: pre-wrap;
+        }
+
+        .letter-body .cursor {
+            display: inline-block;
+            width: 1.5px;
+            height: 1.1em;
+            background: #8B6A5A;
+            vertical-align: text-bottom;
+            animation: blink 0.9s step-end infinite;
+            margin-left: 1px;
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0;
+            }
+        }
+
+        .letter-sign {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(1.4rem, 4vw, 2rem);
+            color: #8B6F5A;
+            margin-top: 24px;
+            text-align: right;
+        }
+
+        .music-note {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(248, 243, 234, 0.85);
+            border: 1px solid rgba(200, 160, 120, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 100;
+            font-size: 1.1rem;
+            color: #8B6A5A;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 2px 16px rgba(120, 90, 60, 0.1);
+            transition: transform 0.2s ease;
+            opacity: 0;
+        }
+
+        .music-note.show {
+            opacity: 1;
+            transition: opacity 0.5s ease;
+        }
+
+        .music-note:hover {
+            transform: scale(1.1);
+        }
+
+        .music-note.playing {
+            animation: spin 4s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* ── SCENE 6 — CAKE ── */
+        #scene6 {
+            background: radial-gradient(ellipse at center, #F8F3EA 0%, #F0E8DA 60%, #E8DBCA 100%);
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .cake-container {
+            position: relative;
+            cursor: pointer;
+            transform: scale(1);
+            transition: transform 0.3s ease;
+        }
+
+        .cake-container:hover {
+            transform: scale(1.02);
+        }
+
+        .cake-wish {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(1.6rem, 5vw, 2.4rem);
+            color: #7B5A4A;
+            text-align: center;
+            animation: breathe 2.5s ease-in-out infinite;
+        }
+
+        /* Confetti & Balloons overlay */
+        #celebCanvas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 50;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        #celebCanvas.active {
+            opacity: 1;
+        }
+
+        /* ── SCENE 7 — MEMORY GARDEN ── */
+        #scene7 {
+            background: linear-gradient(160deg, #F8F3EA 0%, #F0E8DA 50%, #EAE0CF 100%);
+            overflow-y: auto;
+            align-items: flex-start;
+            padding: 60px 20px 80px;
+            scrollbar-width: none;
+            flex-direction: column;
+        }
+
+        #scene7::-webkit-scrollbar {
+            display: none;
+        }
+
+        .memory-garden-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(2.2rem, 7vw, 3.5rem);
+            color: #7B5A4A;
+            text-align: center;
+            width: 100%;
+            margin-bottom: 40px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+
+        .memory-garden-title.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .memory-items-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .polaroid {
+            background: white;
+            padding: 16px 16px 40px;
+            box-shadow: 0 10px 30px rgba(100, 80, 60, 0.15);
+            transform: scale(0) rotate(var(--rot, -2deg));
+            opacity: 0;
+            transition: opacity 1s ease, transform 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            width: min(300px, 82vw);
+            position: relative;
+            cursor: default;
+        }
+
+        .polaroid.reveal {
+            opacity: 1;
+            transform: scale(1) rotate(var(--rot, -2deg));
+        }
+
+        .polaroid::before {
+            content: '🌸';
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            font-size: 1.2rem;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+        }
+
+        .polaroid img,
+        .polaroid video {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            display: block;
+            background: #E8DDD0;
+        }
+
+        .polaroid .caption {
+            font-family: 'Great Vibes', cursive;
+            font-size: 1rem;
+            color: #7B5A4A;
+            text-align: center;
+            padding-top: 12px;
+            line-height: 1.4;
+        }
+
+        .note-card {
+            background: linear-gradient(135deg, #FDF7EE 0%, #F5ECD8 100%);
+            border-radius: 2px;
+            padding: 24px 28px;
+            box-shadow: 2px 4px 16px rgba(100, 80, 60, 0.1);
+            max-width: min(360px, 90vw);
+            transform: rotate(var(--rot, 1deg)) translateY(30px);
+            opacity: 0;
+            transition: opacity 0.8s ease, transform 0.8s ease;
+            border-left: 3px solid rgba(200, 160, 120, 0.4);
+            position: relative;
+        }
+
+        .note-card::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            right: 8px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(200, 160, 120, 0.3), transparent);
+        }
+
+        .note-card.reveal {
+            opacity: 1;
+            transform: rotate(var(--rot, 1deg)) translateY(0);
+        }
+
+        .note-card p {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: clamp(0.95rem, 2.8vw, 1.1rem);
+            line-height: 1.7;
+            color: #6A4F3A;
+        }
+
+        .note-card p strong {
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.4em;
+            font-weight: 400;
+            display: block;
+            margin-top: 6px;
+            color: #8B6A5A;
+        }
+
+        .no-photos-placeholder {
+            background: linear-gradient(135deg, #F5ECD8 0%, #EDE3CA 100%);
+            border-radius: 4px;
+            padding: 30px;
+            max-width: min(300px, 82vw);
+            text-align: center;
+            color: #8B6A5A;
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1rem;
+            line-height: 1.6;
+            box-shadow: 2px 4px 16px rgba(100, 80, 60, 0.08);
+            border: 1px dashed rgba(180, 145, 110, 0.3);
+        }
+
+        /* ── SCENE 8 — FINAL ── */
+        #scene8 {
+            background: radial-gradient(ellipse at center, #F8F3EA 0%, #F0E8DA 100%);
+            flex-direction: column;
+            gap: 0;
+            text-align: center;
+            padding: 40px 24px;
+        }
+
+        .final-line {
+            font-family: 'Great Vibes', cursive;
+            color: #7B5A4A;
+            opacity: 0;
+            transform: translateY(15px);
+            transition: opacity 1.2s ease, transform 1.2s ease;
+            line-height: 1.5;
+        }
+
+        .final-line.reveal {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .final-main {
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            margin-bottom: 32px;
+        }
+
+        .final-thanks-line {
+            font-size: clamp(1.1rem, 3.5vw, 1.5rem);
+            margin-bottom: 10px;
+            color: #9B7A6A;
+        }
+
+        .final-sign {
+            font-size: clamp(1.5rem, 4.5vw, 2.2rem);
+            margin-top: 32px;
+            color: #7B5A4A;
+        }
+
+        .final-flowers {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        /* ── FLOATING PARTICLES ── */
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            border-radius: 50%;
+            opacity: 0;
+            z-index: 3;
+        }
+
+        /* Scene navigation */
+        .scene-nav {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 200;
+            display: none;
+            gap: 8px;
+        }
+
+        .scene-nav button {
+            background: rgba(248, 243, 234, 0.7);
+            border: 1px solid rgba(200, 160, 120, 0.3);
+            color: #8B6A5A;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            cursor: pointer;
+            border-radius: 20px;
+            letter-spacing: 1px;
+            backdrop-filter: blur(6px);
+        }
+
+        /* Skip intro hint */
+        .skip-hint {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 300;
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 0.75rem;
+            color: rgba(248, 243, 234, 0.35);
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .skip-hint:hover {
+            color: rgba(248, 243, 234, 0.7);
+        }
+
+        /* ── NAVIGATION MENU ── */
+        .nav-trigger {
+            position: fixed;
+            top: 25px;
+            left: 25px;
+            width: 45px;
+            height: 45px;
+            background: rgba(248, 243, 234, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(210, 170, 140, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(120, 90, 60, 0.1);
+            transition: transform 0.3s ease, background 0.3s ease;
+            font-size: 1.2rem;
+        }
+
+        .nav-trigger:hover {
+            transform: scale(1.1);
+            background: rgba(248, 243, 234, 0.9);
+        }
+
+        .nav-panel {
+            position: fixed;
+            top: 0;
+            left: -320px;
+            width: 300px;
+            height: 100%;
+            background: rgba(253, 250, 244, 0.85);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            z-index: 1100;
+            box-shadow: 10px 0 40px rgba(120, 90, 60, 0.15);
+            transition: left 0.6s cubic-bezier(0.2, 0.8, 0.3, 1);
+            padding: 60px 30px;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid rgba(210, 170, 140, 0.2);
+        }
+
+        .nav-panel.open {
+            left: 0;
+        }
+
+        .nav-close {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            background: none;
+            border: none;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            color: #8B6F5A;
+            cursor: pointer;
+            opacity: 0.7;
+        }
+
+        .nav-header {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.2rem;
+            color: #7B5A4A;
+            margin-bottom: 40px;
+            border-bottom: 1px solid rgba(139, 111, 90, 0.2);
+            padding-bottom: 10px;
+        }
+
+        .nav-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .nav-item {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            color: #6A4F3A;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            opacity: 0.8;
+        }
+
+        .nav-item:hover {
+            opacity: 1;
+            background: rgba(232, 197, 190, 0.2);
+            transform: translateX(5px);
+            color: #8B6A5A;
+        }
+
+        .nav-footer {
+            margin-top: auto;
+            border-top: 1px solid rgba(139, 111, 90, 0.2);
+            padding-top: 20px;
+        }
+
+        .nav-footer-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.4rem;
+            color: #8B6F5A;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-footer-list {
+            list-style: none;
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 0.9rem;
+            color: rgba(139, 111, 90, 0.7);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .nav-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(2px);
+            z-index: 1050;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.6s ease;
+        }
+
+        .nav-overlay.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Petal Canvas (always visible) -->
+    <canvas id="petalCanvas"></canvas>
+
+    <!-- Celeb Canvas -->
+    <canvas id="celebCanvas"></canvas>
+
+    <!-- Scene 1 — Intro -->
+    <div class="scene active" id="scene1">
+        <div class="title-name">For Gopal 🤍</div>
+        <div class="subtitle">a little world made only for one person...</div>
+    </div>
+
+    <!-- Scene 2 — Password -->
+    <div class="scene" id="scene2">
+        <div class="envelope-wrap">
+            <div class="envelope" id="envelope">
+                <div class="env-body">
+                    <div class="env-left"></div>
+                    <div class="env-right"></div>
+                    <div class="env-bottom"></div>
+                    <div class="env-flap" id="envFlap"></div>
+                    <div class="env-wax">🌸</div>
+                </div>
+            </div>
+            <div class="env-hint" id="envHint">What's our little secret?</div>
+            <div class="pw-input-wrap" id="pwWrap">
+                <input class="pw-input" id="pwInput" type="password" placeholder="whisper it here...">
+                <div class="pw-enter-hint">press enter</div>
+                <div class="pw-error" id="pwError">Hmm... that's not our secret. 🤍</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scene 3 — Mailbox -->
+    <div class="scene" id="scene3">
+        <div class="scene3-sky"></div>
+        <div class="scene3-ground"></div>
+        <div class="mailbox-svg-wrap" id="mailboxWrap">
+            <svg width="200" height="300" viewBox="0 0 200 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <filter id="watercolor" x="-20%" y="-20%" width="140%" height="140%">
+                        <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="4" result="noise" />
+                        <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" xChannelSelector="R"
+                            yChannelSelector="G" />
+                    </filter>
+                    <linearGradient id="postGrad" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#D44F4F" />
+                        <stop offset="40%" stop-color="#C23A3A" />
+                        <stop offset="100%" stop-color="#A52E2E" />
+                    </linearGradient>
+                    <linearGradient id="boxGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#CB4444" />
+                        <stop offset="100%" stop-color="#A02E2E" />
+                    </linearGradient>
+                    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#E8C55A" />
+                        <stop offset="100%" stop-color="#C9A030" />
+                    </linearGradient>
+                    <radialGradient id="shadowGrad" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="rgba(80,40,40,0.25)" />
+                        <stop offset="100%" stop-color="transparent" />
+                    </radialGradient>
+                </defs>
+                <!-- Shadow -->
+                <ellipse cx="100" cy="290" rx="55" ry="10" fill="url(#shadowGrad)" />
+                <!-- Post -->
+                <rect x="90" y="180" width="20" height="110" rx="4" fill="url(#postGrad)" filter="url(#watercolor)" />
+                <!-- Mailbox body -->
+                <rect x="42" y="115" width="116" height="80" rx="12" fill="url(#boxGrad)" filter="url(#watercolor)" />
+                <!-- Mailbox top (rounded) -->
+                <ellipse cx="100" cy="115" rx="58" ry="18" fill="#C23A3A" filter="url(#watercolor)" />
+                <!-- Door/slot area -->
+                <rect x="56" y="130" width="88" height="44" rx="6" fill="rgba(80,20,20,0.3)" />
+                <!-- Mail slot -->
+                <rect x="65" y="148" width="70" height="8" rx="4" fill="#7A1A1A" />
+                <!-- Gold badge -->
+                <circle cx="100" cy="152" r="12" fill="url(#goldGrad)" opacity="0.9" />
+                <text x="100" y="156" text-anchor="middle" font-size="9" fill="#7A5010" font-family="serif">ER</text>
+                <!-- Highlight -->
+                <ellipse cx="80" cy="122" rx="22" ry="8" fill="rgba(255,180,160,0.15)" transform="rotate(-10,80,122)" />
+
+                <!-- Flowers around base - left -->
+                <g class="leaf" style="--delay:0s; left:auto; right:auto; animation: leafSway 3s ease-in-out infinite;">
+                    <!-- Stem left -->
+                    <path d="M68 185 Q55 165 50 145" stroke="#7A9A6A" stroke-width="2" fill="none" />
+                    <!-- Rose left -->
+                    <circle cx="50" cy="143" r="9" fill="#E8B4B8" opacity="0.9" filter="url(#watercolor)" />
+                    <circle cx="50" cy="143" r="6" fill="#D49098" />
+                    <circle cx="50" cy="143" r="3" fill="#C07880" />
+                    <!-- Leaves left -->
+                    <ellipse cx="58" cy="162" rx="8" ry="4" fill="#8BAA78" transform="rotate(-30,58,162)"
+                        opacity="0.8" />
+                </g>
+
+                <!-- Flowers around base - right -->
+                <path d="M132 185 Q148 165 155 148" stroke="#7A9A6A" stroke-width="2" fill="none" />
+                <circle cx="155" cy="145" r="8" fill="#F0C8A0" opacity="0.9" filter="url(#watercolor)" />
+                <circle cx="155" cy="145" r="5" fill="#E0A878" />
+                <circle cx="155" cy="145" r="2.5" fill="#C88858" />
+                <ellipse cx="146" cy="164" rx="8" ry="4" fill="#8BAA78" transform="rotate(25,146,164)" opacity="0.8" />
+
+                <!-- Small wildflowers -->
+                <circle cx="72" cy="200" r="4" fill="#E8C8D0" opacity="0.7" />
+                <circle cx="128" cy="198" r="3.5" fill="#D4B0B8" opacity="0.7" />
+                <circle cx="88" cy="210" r="3" fill="#C8D8B8" opacity="0.6" />
+
+                <!-- Tiny leaves at base -->
+                <ellipse cx="78" cy="205" rx="7" ry="3" fill="#9ABA8A" transform="rotate(-20,78,205)" opacity="0.7" />
+                <ellipse cx="122" cy="203" rx="6" ry="3" fill="#9ABA8A" transform="rotate(20,122,203)" opacity="0.7" />
+            </svg>
+        </div>
+        <div class="mailbox-tap-hint">tap the mailbox...</div>
+    </div>
+
+    <!-- Scene 4 — Flower bloom -->
+    <div class="scene" id="scene4">
+        <canvas id="flowerCanvas"></canvas>
+        <div class="tap-flower-hint" id="tapHint">Tap the flower 🌸</div>
+        <svg id="glowFlower" width="80" height="80" viewBox="0 0 80 80">
+            <defs>
+                <radialGradient id="petalGrad">
+                    <stop offset="0%" stop-color="#F5E0D8" />
+                    <stop offset="100%" stop-color="#D4A0A0" />
+                </radialGradient>
+            </defs>
+            <g transform="translate(40,40)">
+                <!-- Petals -->
+                <ellipse cx="0" cy="-18" rx="7" ry="13" fill="url(#petalGrad)" transform="rotate(0)" />
+                <ellipse cx="0" cy="-18" rx="7" ry="13" fill="url(#petalGrad)" transform="rotate(45)" />
+                <ellipse cx="0" cy="-18" rx="7" ry="13" fill="url(#petalGrad)" transform="rotate(90)" />
+                <ellipse cx="0" cy="-18" rx="7" ry="13" fill="url(#petalGrad)" transform="rotate(135)" />
+                <ellipse cx="0" cy="-18" rx="7" ry="13" fill="url(#petalGrad)" transform="rotate(180)" />
+                <ellipse cx="0" cy="-18" rx="7" ry="13" fill="url(#petalGrad)" transform="rotate(225)" />
+                <ellipse cx="0" cy="-18" rx="7" ry="13" fill="url(#petalGrad)" transform="rotate(270)" />
+                <ellipse cx="0" cy="-18" rx="7" ry="13" fill="url(#petalGrad)" transform="rotate(315)" />
+                <circle cx="0" cy="0" r="10" fill="#E8C090" />
+                <circle cx="0" cy="0" r="6" fill="#C9A060" />
+            </g>
+        </svg>
+    </div>
+
+    <!-- Scene 5 — Letter -->
+    <div class="scene" id="scene5">
+        <div class="letter-paper" id="letterPaper">
+            <div class="letter-lines"></div>
+            <div class="letter-title">Happy Birthday, Gopal 🤍🎉</div>
+            <div class="letter-body" id="letterBody"></div>
+            <div class="letter-sign" id="letterSign" style="opacity:0; transition: opacity 1s ease 0.5s;"></div>
+        </div>
+    </div>
+
+    <!-- Scene 6 — Cake -->
+    <div class="scene" id="scene6">
+        <div class="cake-container" id="cakeWrap">
+            <svg width="260" height="280" viewBox="0 0 260 280" id="cakeSvg">
+                <defs>
+                    <linearGradient id="cakeLayer1" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#F0C8D0" />
+                        <stop offset="100%" stop-color="#E8B8C4" />
+                    </linearGradient>
+                    <linearGradient id="cakeLayer2" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#F8E0D4" />
+                        <stop offset="100%" stop-color="#F0D0C4" />
+                    </linearGradient>
+                    <linearGradient id="cakeLayer3" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#E8D8C8" />
+                        <stop offset="100%" stop-color="#D8C8B4" />
+                    </linearGradient>
+                    <linearGradient id="frostingGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#FFFFFF" />
+                        <stop offset="100%" stop-color="#F8F0E8" />
+                    </linearGradient>
+                    <filter id="softBlur">
+                        <feGaussianBlur stdDeviation="0.8" />
+                    </filter>
+                </defs>
+
+                <!-- Bottom tier -->
+                <ellipse cx="130" cy="250" rx="90" ry="18" fill="rgba(180,150,130,0.2)" />
+                <rect x="50" y="195" width="160" height="60" rx="6" fill="url(#cakeLayer3)" />
+                <ellipse cx="130" cy="195" rx="80" ry="14" fill="#E8D8C0" />
+                <!-- Frosting drips bottom -->
+                <path
+                    d="M60,195 Q65,185 70,195 Q75,185 80,195 Q85,185 90,195 Q95,185 100,195 Q105,185 110,195 Q115,185 120,195 Q125,185 130,195 Q135,185 140,195 Q145,185 150,195 Q155,185 160,195 Q165,185 170,195 Q175,185 180,195 Q185,185 190,195 Q195,185 200,195"
+                    stroke="#FDFAF5" stroke-width="3" fill="none" />
+
+                <!-- Middle tier -->
+                <rect x="70" y="145" width="120" height="55" rx="5" fill="url(#cakeLayer2)" />
+                <ellipse cx="130" cy="145" rx="60" ry="11" fill="#F8E0D0" />
+                <!-- Frosting drips mid -->
+                <path
+                    d="M78,145 Q83,136 88,145 Q93,136 98,145 Q103,136 108,145 Q113,136 118,145 Q123,136 128,145 Q133,136 138,145 Q143,136 148,145 Q153,136 158,145 Q163,136 168,145 Q173,136 178,145 Q183,136 188,145"
+                    stroke="#FDFAF5" stroke-width="2.5" fill="none" />
+                <!-- Pearl decorations mid -->
+                <circle cx="84" cy="168" r="3" fill="white" opacity="0.8" />
+                <circle cx="98" cy="164" r="3" fill="white" opacity="0.8" />
+                <circle cx="112" cy="162" r="3" fill="white" opacity="0.8" />
+                <circle cx="126" cy="161" r="3" fill="white" opacity="0.8" />
+                <circle cx="140" cy="162" r="3" fill="white" opacity="0.8" />
+                <circle cx="154" cy="164" r="3" fill="white" opacity="0.8" />
+                <circle cx="168" cy="167" r="3" fill="white" opacity="0.8" />
+
+                <!-- Top tier -->
+                <rect x="88" y="100" width="84" height="50" rx="4" fill="url(#cakeLayer1)" />
+                <ellipse cx="130" cy="100" rx="42" ry="9" fill="#F0C8D0" />
+                <!-- Frosting drips top -->
+                <path
+                    d="M93,100 Q97,92 101,100 Q105,92 109,100 Q113,92 117,100 Q121,92 125,100 Q129,92 133,100 Q137,92 141,100 Q145,92 149,100 Q153,92 157,100 Q161,92 165,100 Q169,92 173,100"
+                    stroke="#FDFAF5" stroke-width="2" fill="none" />
+                <!-- Small flowers on cake -->
+                <g opacity="0.7">
+                    <circle cx="100" cy="122" r="5" fill="#F8D0D8" />
+                    <circle cx="100" cy="122" r="2.5" fill="#E8A8B4" />
+                    <circle cx="118" cy="118" r="4" fill="#F8E0C8" />
+                    <circle cx="118" cy="118" r="2" fill="#E8C0A0" />
+                    <circle cx="140" cy="118" r="4" fill="#F0D8E8" />
+                    <circle cx="140" cy="118" r="2" fill="#D8B0C8" />
+                    <circle cx="158" cy="122" r="5" fill="#F8D0D8" />
+                    <circle cx="158" cy="122" r="2.5" fill="#E8A8B4" />
+                </g>
+
+                <!-- Candles (19) -->
+                <g id="candlesGroup">
+                </g>
+            </svg>
+        </div>
+        <div class="cake-wish" id="cakeWish">Make a wish...</div>
+    </div>
+
+    <!-- Scene 7 — Memory Garden -->
+    <div class="scene" id="scene7">
+        <div class="memory-garden-title" id="gardenTitle">our little garden of memories</div>
+        <div class="memory-items-wrap" id="memoryWrap"></div>
+    </div>
+
+    <!-- Scene 8 — Final -->
+    <div class="scene" id="scene8">
+        <div class="final-flowers" id="finalFlowers"></div>
+        <div class="final-line final-main" id="fl1">Happy 19th Birthday, Gopal. 🤍</div>
+        <div style="height:20px"></div>
+        <div class="final-line final-thanks-line" id="fl2">Thank you for making college feel like home.</div>
+        <div class="final-line final-thanks-line" id="fl3">Thank you for always finding me.</div>
+        <div class="final-line final-thanks-line" id="fl4">Thank you for staying.</div>
+        <div style="height:20px"></div>
+        <div class="final-line final-thanks-line" id="fl5" style="font-style:italic;">I hope life gives you endless
+            happiness,</div>
+        <div class="final-line final-thanks-line" id="fl6" style="font-style:italic;">unlimited chicken biryani,</div>
+        <div class="final-line final-thanks-line" id="fl7" style="font-style:italic;">and all the love you deserve.
+        </div>
+        <div class="final-line final-sign" id="fl8">Love,<br>Your favorite attendance partner. 🤍</div>
+    </div>
+
+    <script>
+        // ─────────────────────────────────────────────
+        // AUDIO MANAGER
+        // ─────────────────────────────────────────────
+        const bgMusic = new Audio('https://www.voxhiphop.com/uploads/music/2026/05/Arijit-Singh-feat-Rochak-Kohli-Dil-Na-Jaaneya-Unplugged-(VoxHipHop).mp3');
+        bgMusic.loop = true;
+        bgMusic.volume = 0;
+        let fadeInterval;
+
+        function playMusic() {
+            if (bgMusic.paused) {
+                bgMusic.play()
+                    .then(() => {
+                        fadeMusic(0.25, 0.5, 2000);
+                    })
+                    .catch(e => {
+                        console.log("Autoplay blocked. Initializing interaction fallback.");
+                        // Attempt to play on next user interaction anywhere on the page
+                        const forcePlay = () => {
+                            if (currentScene >= 5 && bgMusic.paused) {
+                                bgMusic.play().then(() => fadeMusic(0.25, 0.5, 2000));
+                            }
+                            document.removeEventListener('click', forcePlay);
+                        };
+                        document.addEventListener('click', forcePlay);
+                    });
+            }
+        }
+
+        function pauseMusic() {
+            if (!bgMusic.paused) {
+                fadeMusic(bgMusic.volume, 0, 1000, true);
+            }
+        }
+
+        function fadeMusic(startVol, endVol, duration, stopAfter = false) {
+            if (fadeInterval) clearInterval(fadeInterval);
+            const step = (endVol - startVol) / (duration / 50);
+            bgMusic.volume = startVol;
+
+            fadeInterval = setInterval(() => {
+                let nextVol = bgMusic.volume + step;
+                if ((step > 0 && nextVol >= endVol) || (step < 0 && nextVol <= endVol)) {
+                    bgMusic.volume = endVol;
+                    clearInterval(fadeInterval);
+                    if (stopAfter && endVol === 0) bgMusic.pause();
+                } else {
+                    bgMusic.volume = nextVol;
+                }
+            }, 50);
+        }
+
+        function handleMusicForScene(n) {
+            if (n >= 5) {
+                playMusic();
+            } else {
+                pauseMusic();
+            }
+        }
+
+        // ─────────────────────────────────────────────
+        // SCENE MANAGER
+        // ─────────────────────────────────────────────
+        let currentScene = 1;
+        let isManualMode = false;
+        let autoAdvanceTimeout;
+        const scenes = {};
+        for (let i = 1; i <= 8; i++) scenes[i] = document.getElementById('scene' + i);
+
+        function goToScene(n, delay = 0) {
+            if (autoAdvanceTimeout) clearTimeout(autoAdvanceTimeout);
+            autoAdvanceTimeout = setTimeout(() => {
+                const prev = scenes[currentScene];
+                const next = scenes[n];
+                if (prev) {
+                    prev.classList.add('fade-out');
+                    setTimeout(() => {
+                        prev.classList.remove('active', 'fade-out');
+                    }, 1500);
+                }
+                setTimeout(() => {
+                    next.classList.add('active');
+                    currentScene = n;
+                    onSceneEnter(n);
+                    handleMusicForScene(n);
+                }, 400);
+            }, delay);
+        }
+
+        // Helper to handle automatic transitions only if not in manual mode
+        function autoAdvance(n, delay) {
+            if (isManualMode) return;
+            goToScene(n, delay);
+        }
+
+        function onSceneEnter(n) {
+            if (n === 1) startScene1();
+            if (n === 2) startScene2();
+            if (n === 3) startScene3();
+            if (n === 4) startScene4();
+            if (n === 5) startScene5();
+            if (n === 6) startScene6();
+            if (n === 7) startScene7();
+            if (n === 8) startScene8();
+        }
+
+        // ─────────────────────────────────────────────
+        // PETAL CANVAS — background decoration
+        // ─────────────────────────────────────────────
+        const petalCanvas = document.getElementById('petalCanvas');
+        const pctx = petalCanvas.getContext('2d');
+        let petals = [];
+
+        function resizePetal() {
+            petalCanvas.width = window.innerWidth;
+            petalCanvas.height = window.innerHeight;
+        }
+        resizePetal();
+        window.addEventListener('resize', resizePetal);
+
+        function spawnPetal() {
+            const colors = ['#E8C5BE', '#D4A0A0', '#F0D8D0', '#C8D8B8', '#E8D0B0'];
+            petals.push({
+                x: Math.random() * petalCanvas.width,
+                y: -20,
+                size: 4 + Math.random() * 8,
+                speed: 0.4 + Math.random() * 0.8,
+                drift: (Math.random() - 0.5) * 0.5,
+                rotation: Math.random() * Math.PI * 2,
+                rotSpeed: (Math.random() - 0.5) * 0.03,
+                opacity: 0.3 + Math.random() * 0.5,
+                color: colors[Math.floor(Math.random() * colors.length)]
+            });
+        }
+
+        function animPetals() {
+            pctx.clearRect(0, 0, petalCanvas.width, petalCanvas.height);
+            // Only draw petals in scenes 1,3,4
+            if ([1, 3, 4, 8].includes(currentScene)) {
+                petals.forEach((p, i) => {
+                    p.y += p.speed;
+                    p.x += p.drift;
+                    p.rotation += p.rotSpeed;
+                    pctx.save();
+                    pctx.globalAlpha = p.opacity;
+                    pctx.translate(p.x, p.y);
+                    pctx.rotate(p.rotation);
+                    pctx.fillStyle = p.color;
+                    pctx.beginPath();
+                    pctx.ellipse(0, 0, p.size * 0.6, p.size, 0, 0, Math.PI * 2);
+                    pctx.fill();
+                    pctx.restore();
+                    if (p.y > petalCanvas.height + 20) petals.splice(i, 1);
+                });
+            }
+            requestAnimationFrame(animPetals);
+        }
+        setInterval(spawnPetal, 600);
+        animPetals();
+
+        // ─────────────────────────────────────────────
+        // SCENE 1 — INTRO
+        // ─────────────────────────────────────────────
+        function startScene1() {
+            // Auto advance after 4.5s
+            autoAdvance(2, 4500);
+        }
+
+        // ─────────────────────────────────────────────
+        // SCENE 2 — PASSWORD
+        // ─────────────────────────────────────────────
+        let envelopeOpen = false;
+        function startScene2() {
+            envelopeOpen = false;
+            document.getElementById('envFlap').classList.remove('open');
+            document.getElementById('envHint').classList.remove('visible');
+            document.getElementById('pwWrap').classList.remove('visible');
+            document.getElementById('pwInput').value = '';
+            document.getElementById('pwError').classList.remove('show');
+        }
+
+        document.getElementById('envelope').addEventListener('click', () => {
+            if (envelopeOpen) return;
+            envelopeOpen = true;
+            document.getElementById('envFlap').classList.add('open');
+            setTimeout(() => document.getElementById('envHint').classList.add('visible'), 600);
+            setTimeout(() => document.getElementById('pwWrap').classList.add('visible'), 900);
+            setTimeout(() => document.getElementById('pwInput').focus(), 1100);
+        });
+
+        document.getElementById('pwInput').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') checkPassword();
+        });
+
+        function checkPassword() {
+            const val = document.getElementById('pwInput').value;
+            if (val === 'Gopal_Sam22') {
+                document.getElementById('pwError').classList.remove('show');
+                goToScene(3, 600);
+            } else {
+                const err = document.getElementById('pwError');
+                err.classList.add('show');
+                document.getElementById('pwInput').value = '';
+                setTimeout(() => err.classList.remove('show'), 2500);
+            }
+        }
+
+        // ─────────────────────────────────────────────
+        // SCENE 3 — MAILBOX
+        // ─────────────────────────────────────────────
+        function startScene3() { }
+
+        document.getElementById('mailboxWrap').addEventListener('click', () => {
+            goToScene(4, 200);
+        });
+
+        // ─────────────────────────────────────────────
+        // SCENE 4 — FLOWER BLOOM
+        // ─────────────────────────────────────────────
+        const flowerCanvas = document.getElementById('flowerCanvas');
+        const fctx = flowerCanvas.getContext('2d');
+        let flowers4 = [];
+        let bloomPhase = 0; // 0=idle, 1=blooming, 2=clearing, 3=done
+
+        function resizeFlower() {
+            flowerCanvas.width = window.innerWidth;
+            flowerCanvas.height = window.innerHeight;
+        }
+        resizeFlower();
+
+        function drawFlower(ctx, x, y, size, color, alpha) {
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            const petColors = [color, shiftColor(color, 15), shiftColor(color, -10)];
+            for (let i = 0; i < 8; i++) {
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.rotate((i / 8) * Math.PI * 2);
+                ctx.fillStyle = petColors[i % petColors.length];
+                ctx.beginPath();
+                ctx.ellipse(0, -size * 0.65, size * 0.28, size * 0.5, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+            // Center
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.fillStyle = '#E8C090';
+            ctx.beginPath();
+            ctx.arc(0, 0, size * 0.28, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#C9A060';
+            ctx.beginPath();
+            ctx.arc(0, 0, size * 0.16, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+            ctx.restore();
+        }
+
+        function shiftColor(hex, amount) {
+            // Simple color shifting
+            const r = parseInt(hex.slice(1, 3), 16);
+            const g = parseInt(hex.slice(3, 5), 16);
+            const b = parseInt(hex.slice(5, 7), 16);
+            const nr = Math.min(255, Math.max(0, r + amount));
+            const ng = Math.min(255, Math.max(0, g + amount));
+            const nb = Math.min(255, Math.max(0, b + amount));
+            return `#${nr.toString(16).padStart(2, '0')}${ng.toString(16).padStart(2, '0')}${nb.toString(16).padStart(2, '0')}`;
+        }
+
+        let flowerAnimId;
+
+        function startScene4() {
+            resizeFlower();
+            flowers4 = [];
+            bloomPhase = 0;
+            document.getElementById('glowFlower').classList.remove('visible');
+            document.getElementById('tapHint').style.opacity = '0';
+            fctx.clearRect(0, 0, flowerCanvas.width, flowerCanvas.height);
+
+            // Draw mailbox briefly, then start bloom
+            setTimeout(beginBloom, 300);
+        }
+
+        function beginBloom() {
+            bloomPhase = 1;
+            const colors = ['#E8B4B8', '#F0C8A0', '#D4B8E0', '#B8D4C0', '#F0D4B0', '#E0B8C4', '#C8D8A8'];
+            let totalDropped = 0;
+            const cx = flowerCanvas.width / 2;
+            const cy = flowerCanvas.height / 2 + 20;
+
+            // First 2 slow flowers
+            function dropSlow(idx) {
+                if (idx >= 2) { setTimeout(dropMany, 400); return; }
+                flowers4.push({
+                    x: cx + (Math.random() - 0.5) * 30,
+                    y: cy + 30,
+                    vy: -0.8 - Math.random() * 0.5,
+                    vx: (Math.random() - 0.5) * 0.6,
+                    size: 18 + Math.random() * 8,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    alpha: 0,
+                    targetAlpha: 1,
+                    landed: false,
+                    landY: cy - 30 + (Math.random() - 0.5) * 60
+                });
+                setTimeout(() => dropSlow(idx + 1), 1200);
+            }
+
+            function dropMany() {
+                let count = 0;
+                const interval = setInterval(() => {
+                    if (count >= 120) {
+                        clearInterval(interval);
+                        bloomPhase = 2;
+                        // After bloom, fade all and show glow flower
+                        setTimeout(showGlowFlower, 3000);
+                        return;
+                    }
+                    const angle = Math.random() * Math.PI * 2;
+                    const dist = Math.random() * 80;
+                    flowers4.push({
+                        x: cx + Math.cos(angle) * dist * 0.3,
+                        y: cy,
+                        vy: -1.5 - Math.random() * 2,
+                        vx: (Math.random() - 0.5) * 2 + Math.cos(angle) * 0.8,
+                        size: 10 + Math.random() * 16,
+                        color: colors[Math.floor(Math.random() * colors.length)],
+                        alpha: 0,
+                        targetAlpha: 0.9 + Math.random() * 0.1,
+                        landed: false,
+                        landY: cy - 80 + (Math.random() - 0.5) * flowerCanvas.height * 0.6,
+                        lifetime: 3000 + Math.random() * 2000
+                    });
+                    count++;
+                }, 25);
+            }
+
+            dropSlow(0);
+            animFlowers();
+        }
+
+        function showGlowFlower() {
+            // Fade out all flowers except one
+            flowers4.forEach((f, i) => {
+                const delay = i * 15;
+                setTimeout(() => { f.targetAlpha = 0; }, delay);
+            });
+            setTimeout(() => {
+                fctx.clearRect(0, 0, flowerCanvas.width, flowerCanvas.height);
+                document.getElementById('glowFlower').classList.add('visible');
+                document.getElementById('tapHint').style.opacity = '1';
+                document.getElementById('tapHint').style.transition = 'opacity 1s ease';
+            }, 2000);
+        }
+
+        function animFlowers() {
+            if (bloomPhase === 0) return;
+            fctx.clearRect(0, 0, flowerCanvas.width, flowerCanvas.height);
+
+            flowers4.forEach(f => {
+                if (!f.landed) {
+                    f.y += f.vy;
+                    f.x += f.vx;
+                    f.vy *= 0.985;
+                    f.vx *= 0.99;
+                    if (f.y <= f.landY) { f.landed = true; f.vy = 0; f.vx = 0; }
+                }
+                f.alpha += (f.targetAlpha - f.alpha) * 0.06;
+                if (f.alpha > 0.01) drawFlower(fctx, f.x, f.y, f.size, f.color, f.alpha);
+            });
+
+            if (bloomPhase < 3) requestAnimationFrame(animFlowers);
+        }
+
+        document.getElementById('glowFlower').addEventListener('click', () => {
+            document.getElementById('glowFlower').classList.remove('visible');
+            document.getElementById('tapHint').style.opacity = '0';
+            goToScene(5, 200);
+        });
+
+        // ─────────────────────────────────────────────
+        // SCENE 5 — LETTER + MUSIC
+        // ─────────────────────────────────────────────
+        const letterText = `Bro, I honestly don't know what I would've done without you. From the very first day of college until today, you've been my biggest support, my safe place, and my constant. So many people came and went, so many things changed, but you never did.
+
+No matter what was happening, you were always there for me—anytime, anywhere, and anyhow. Even though your parents don't let you use your phone much, you still somehow find a way to check on me and make sure I'm okay. That little thing might seem small to everyone else, but to me, it means the world.
+
+You know almost everything, literally everything. Whether it's college gossip, Instagram trends, random life advice, or helping me figure out what to do, you're always there. Okay... maybe technical things are not exactly your department, and uploading documents sometimes becomes a full adventure 😂, but somehow that just makes you even cuter.
+
+And let's be honest... I don't think you come to college only for classes. I know Tuesday and Wednesday are secretly for chicken gravy, chicken fry, and chicken biryani. 🍗😂
+
+One thing I'll never forget is that even when you don't have practical exams, you still come just because I have one. You never leave me to do things alone, and that's something I'll always carry in my heart.
+
+You are not just my best friend. You're the family I got to choose.
+
+Thank you for every laugh, every random conversation, every silly classroom selfie, every piece of advice, and every ordinary day that somehow became special because you were there.
+
+I know we don't have thousands of pictures together, and honestly, I don't even remember every single memory we've made. But maybe that's because our friendship isn't just one big moment—it's a hundred little moments that became my favorite part of college.
+
+As you turn 19, I hope life gives you endless happiness, lots of love, all the success you deserve, and of course... unlimited chicken biryani.
+
+Please never change, because the world needs more people like you, and I definitely need my Gopal forever.
+
+No matter where life takes us after college, you'll always have a special place in my heart.
+
+Happy 19th Birthday, my bro, my bestie, and one of the best things that ever happened to me.
+
+I love you so much, and I'm beyond grateful that life brought us together.
+
+Here's to many more memories, many more laughs, and many more Tuesdays and Wednesdays spent hunting for chicken.`;
+
+        const letterSign = `Love,\nYour favorite attendance partner. 🤍`;
+
+        let letterInterval;
+        let musicPlaying = false;
+        // We'll use a YouTube embed approach via Audio context with a royalty-free piece
+        // Since we can't embed copyrighted music, we'll create a subtle ambient sound & show music note with YouTube link
+
+        function startScene5() {
+            const paper = document.getElementById('letterPaper');
+            const body = document.getElementById('letterBody');
+            const sign = document.getElementById('letterSign');
+
+            body.innerHTML = '';
+            sign.style.opacity = '0';
+            sign.textContent = '';
+
+            setTimeout(() => paper.classList.add('unfolded'), 200);
+            setTimeout(() => typewriteLetter(body, letterText, 0, sign), 1200);
+        }
+
+        function typewriteLetter(el, text, idx, signEl) {
+            if (idx >= text.length) {
+                // Done typing — show sign
+                const cursor = el.querySelector('.cursor');
+                if (cursor) cursor.remove();
+                setTimeout(() => {
+                    signEl.textContent = letterSign;
+                    signEl.style.opacity = '1';
+                    autoAdvance(6, 2000);
+                }, 800);
+                return;
+            }
+            const char = text[idx];
+            let cursor = el.querySelector('.cursor');
+            if (cursor) cursor.remove();
+            el.textContent += char;
+            cursor = document.createElement('span');
+            cursor.className = 'cursor';
+            el.appendChild(cursor);
+            // Auto scroll
+            el.parentElement.parentElement.scrollTop = el.parentElement.parentElement.scrollHeight;
+            const speed = char === '\n' ? 60 : (char === '.' || char === ',' || char === '!' || char === '?') ? 90 : 28;
+            letterInterval = setTimeout(() => typewriteLetter(el, text, idx + 1, signEl), speed);
+        }
+
+        // Music button logic removed for integrated local audio
+
+        // ─────────────────────────────────────────────
+        // SCENE 6 — CAKE
+        // ─────────────────────────────────────────────
+        function startScene6() {
+            buildCandles();
+            document.getElementById('cakeWish').textContent = 'Make a wish...';
+        }
+
+        function buildCandles() {
+            const g = document.getElementById('candlesGroup');
+            g.innerHTML = '';
+            const cakeTopY = 100;
+            // 19 candles across top tier
+            const candles = 19;
+            const startX = 92;
+            const spacing = 80 / (candles - 1);
+            const candleColors = ['#F0C8D8', '#C8E0D0', '#D0C8E8', '#E8D8B0', '#D0E0C8', '#E8C0C0'];
+
+            for (let i = 0; i < candles; i++) {
+                const x = startX + i * spacing;
+                const color = candleColors[i % candleColors.length];
+                const id = `candle_${i}`;
+
+                // Candle body
+                const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+                rect.setAttribute('x', x - 2);
+                rect.setAttribute('y', cakeTopY - 22);
+                rect.setAttribute('width', 4);
+                rect.setAttribute('height', 18);
+                rect.setAttribute('rx', 2);
+                rect.setAttribute('fill', color);
+                g.appendChild(rect);
+
+                // Flame group
+                const flameG = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+                flameG.id = id;
+                flameG.innerHTML = `
+      <ellipse cx="${x}" cy="${cakeTopY - 27}" rx="2.5" ry="5" fill="#F5B042" opacity="0.9">
+        <animate attributeName="ry" values="5;6;4.5;5.5;5" dur="${0.8 + Math.random() * 0.4}s" repeatCount="indefinite"/>
+        <animate attributeName="cx" values="${x};${x + 0.8};${x - 0.5};${x + 0.3};${x}" dur="${0.6 + Math.random() * 0.3}s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="${x}" cy="${cakeTopY - 27}" rx="1.2" ry="2.5" fill="#FDE080" opacity="0.95">
+        <animate attributeName="ry" values="2.5;3;2;2.8;2.5" dur="${0.7 + Math.random() * 0.3}s" repeatCount="indefinite"/>
+      </ellipse>
+    `;
+                g.appendChild(flameG);
+            }
+        }
+
+        let candlesBlown = false;
+        document.getElementById('cakeWrap').addEventListener('click', () => {
+            if (candlesBlown) return;
+            candlesBlown = true;
+            blowCandles();
+        });
+
+        function blowCandles() {
+            const g = document.getElementById('candlesGroup');
+            const flames = g.querySelectorAll('g[id^="candle_"]');
+            flames.forEach((f, i) => {
+                setTimeout(() => {
+                    f.innerHTML = '';
+                    // Smoke puff
+                    const smoke = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                    smoke.setAttribute('cx', f.id.replace('candle_', '') && (() => {
+                        const idx = parseInt(f.id.replace('candle_', ''));
+                        return 92 + idx * (80 / (19 - 1));
+                    })());
+                    smoke.setAttribute('cy', parseInt(f.id.replace('candle_', '')) !== NaN ? '73' : '73');
+                    smoke.setAttribute('r', '3');
+                    smoke.setAttribute('fill', 'rgba(200,190,180,0.5)');
+                    smoke.innerHTML = `<animate attributeName="r" values="1;4;6" dur="1s" fill="freeze"/>
+        <animate attributeName="cy" values="73;60;45" dur="1.2s" fill="freeze"/>
+        <animate attributeName="opacity" values="0.5;0.3;0" dur="1.2s" fill="freeze"/>`;
+                    g.appendChild(smoke);
+                }, i * 80);
+            });
+
+            // After all blown — celebrate
+            setTimeout(() => {
+                document.getElementById('cakeWish').textContent = '🥳 Happiest Birthday!';
+                startCelebration();
+                autoAdvance(7, 3000);
+            }, flames.length * 80 + 600);
+        }
+
+        // ─────────────────────────────────────────────
+        // CELEBRATION CANVAS
+        // ─────────────────────────────────────────────
+        const celebCanvas = document.getElementById('celebCanvas');
+        const cctx = celebCanvas.getContext('2d');
+        let celebParticles = [];
+
+        function startCelebration() {
+            celebCanvas.width = window.innerWidth;
+            celebCanvas.height = window.innerHeight;
+            celebCanvas.classList.add('active');
+
+            const colors = ['#E8C5BE', '#D4A0A0', '#C8D8B8', '#E8D0B0', '#D0C8E0', '#F0D8C8', '#C9A84C'];
+            for (let i = 0; i < 80; i++) {
+                celebParticles.push({
+                    x: Math.random() * celebCanvas.width,
+                    y: -20 - Math.random() * 100,
+                    vx: (Math.random() - 0.5) * 2,
+                    vy: 0.5 + Math.random() * 2,
+                    size: 4 + Math.random() * 8,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    rotation: Math.random() * Math.PI * 2,
+                    rotSpeed: (Math.random() - 0.5) * 0.1,
+                    shape: Math.random() > 0.5 ? 'rect' : 'circle',
+                    alpha: 1
+                });
+            }
+            animCeleb();
+        }
+
+        function animCeleb() {
+            cctx.clearRect(0, 0, celebCanvas.width, celebCanvas.height);
+            let alive = false;
+            celebParticles.forEach(p => {
+                p.y += p.vy;
+                p.x += p.vx;
+                p.rotation += p.rotSpeed;
+                if (p.y < celebCanvas.height + 20) alive = true;
+                p.alpha = Math.max(0, 1 - p.y / celebCanvas.height * 0.8);
+                cctx.save();
+                cctx.globalAlpha = p.alpha;
+                cctx.translate(p.x, p.y);
+                cctx.rotate(p.rotation);
+                cctx.fillStyle = p.color;
+                if (p.shape === 'rect') {
+                    cctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+                } else {
+                    cctx.beginPath();
+                    cctx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
+                    cctx.fill();
+                }
+                cctx.restore();
+            });
+            if (alive) requestAnimationFrame(animCeleb);
+            else celebCanvas.classList.remove('active');
+        }
+
+        // ─────────────────────────────────────────────
+        // SCENE 7 — MEMORY GARDEN
+        // ─────────────────────────────────────────────
+        const notes = [
+            { text: `She says she comes to college for attendance...\nbut we all know Tuesday and Wednesday are just\nChicken Biryani Appreciation Days.` },
+            { text: `No practical exam?\nNPC Mission:\nStay with Sam.` },
+            { text: `College timetable:\n\nClasses ✗\nAssignments ✗\nFinding chicken gravy in the canteen ✓` },
+            { text: `Some people need GPS.\nGopal somehow always finds me.` },
+            { text: `If loving chicken biryani was an Olympic sport,\nshe'd ask if the winner gets extra gravy.` },
+            { text: `Bro literally knows everything...\nexcept technical stuff.` },
+            { text: `Uploading one document...\n\nEstimated time:\n3 business days.` }
+        ];
+
+        const memoryImages = [
+            { src: 'media__1780742785740.jpg', caption: 'us, doing absolutely nothing and somehow making it everything' },
+            { src: 'media__1780742785745.jpg', caption: 'just another Tuesday, hunting chicken biryani' },
+            { src: 'media__1780742785758.jpg', caption: 'two idiots, one canteen, endless memories' },
+            { src: 'media__1780742785773.jpg', caption: 'college feels like home because of you' },
+            { src: 'media__1780742785777.jpg', caption: 'our favorite attendance partner 🤍' }
+        ];
+
+        function startScene7() {
+            const title = document.getElementById('gardenTitle');
+            const wrap = document.getElementById('memoryWrap');
+            wrap.innerHTML = '';
+
+            const items = [];
+            let imgIdx = 0;
+
+            // Interleave notes and memory photos
+            notes.forEach((n, i) => {
+                items.push({ type: 'note', ...n });
+                if (i % 2 === 1 && imgIdx < memoryImages.length) {
+                    items.push({ type: 'photo', ...memoryImages[imgIdx++] });
+                }
+            });
+            // Add remaining images if any
+            while (imgIdx < memoryImages.length) {
+                items.push({ type: 'photo', ...memoryImages[imgIdx++] });
+            }
+
+            // Build items
+            const rots = [-3, -1.5, 2, 1, -2.5, 3, -1, 2.5, -3, 1.5];
+            items.forEach((item, i) => {
+                let el;
+                if (item.type === 'note') {
+                    el = document.createElement('div');
+                    el.className = 'note-card';
+                    el.style.setProperty('--rot', rots[i % rots.length] + 'deg');
+                    el.innerHTML = `<p>${item.text.replace(/\n/g, '<br>')}</p>`;
+                    if ((i + 1) % 3 === 0) el.style.alignSelf = 'flex-end';
+                } else {
+                    el = document.createElement('div');
+                    el.className = 'polaroid';
+                    el.style.setProperty('--rot', rots[i % rots.length] + 'deg');
+                    el.innerHTML = `
+                        <img src="${item.src}" alt="Memory">
+                        <div class="caption">${item.caption}</div>
+                    `;
+                }
+                wrap.appendChild(el);
+            });
+
+            // Reveal title
+            setTimeout(() => title.classList.add('visible'), 300);
+
+            // Reveal items progressively
+            const allItems = wrap.querySelectorAll('.note-card, .polaroid');
+            allItems.forEach((el, i) => {
+                setTimeout(() => el.classList.add('reveal'), 600 + i * 400);
+            });
+
+            // Auto advance to final after all items shown
+            autoAdvance(8, (600 + allItems.length * 400 + 5000));
+        }
+
+        // ─────────────────────────────────────────────
+        // SCENE 8 — FINAL
+        // ─────────────────────────────────────────────
+        function startScene8() {
+            const lines = ['fl1', 'fl2', 'fl3', 'fl4', 'fl5', 'fl6', 'fl7', 'fl8'];
+            lines.forEach((id, i) => {
+                document.getElementById(id).classList.remove('reveal');
+            });
+
+            // Spawn gentle final flowers
+            spawnFinalFlowers();
+
+            lines.forEach((id, i) => {
+                setTimeout(() => document.getElementById(id).classList.add('reveal'), 400 + i * 700);
+            });
+        }
+
+        function spawnFinalFlowers() {
+            const wrap = document.getElementById('finalFlowers');
+            wrap.innerHTML = '';
+            const colors = ['#E8C5BE', '#D4A0A0', '#F0D8D0', '#C8D8B8', '#E8D0B0'];
+            for (let i = 0; i < 30; i++) {
+                const div = document.createElement('div');
+                const size = 12 + Math.random() * 18;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                Object.assign(div.style, {
+                    position: 'absolute',
+                    left: Math.random() * 100 + '%',
+                    top: -30 + 'px',
+                    width: size + 'px',
+                    height: size + 'px',
+                    borderRadius: '50% 0',
+                    background: color,
+                    opacity: '0',
+                    animation: `floatDown ${4 + Math.random() * 4}s ${Math.random() * 6}s ease-in forwards`
+                });
+                wrap.appendChild(div);
+            }
+            // Add CSS animation
+            if (!document.getElementById('finalFlowerCSS')) {
+                const style = document.createElement('style');
+                style.id = 'finalFlowerCSS';
+                style.textContent = `
+      @keyframes floatDown {
+        0% { opacity: 0; transform: translateY(0) rotate(0deg); }
+        10% { opacity: 0.6; }
+        100% { opacity: 0; transform: translateY(100vh) rotate(360deg); }
+      }
+    `;
+                document.head.appendChild(style);
+            }
+        }
+
+        // ─────────────────────────────────────────────
+        // CANDLES SVG (fix the x attribute)
+        // ─────────────────────────────────────────────
+        function buildCandles() {
+            const g = document.getElementById('candlesGroup');
+            g.innerHTML = '';
+            const candles = 19;
+            const startX = 93;
+            const endX = 167;
+            const spacing = (endX - startX) / (candles - 1);
+            const baseY = 100;
+            const candleColors = ['#F0C8D8', '#C8E0D0', '#D0C8E8', '#E8D8B0', '#D0E0C8', '#E8C0C0', '#F0D8C8'];
+
+            for (let i = 0; i < candles; i++) {
+                const x = startX + i * spacing;
+                const color = candleColors[i % candleColors.length];
+                const dur1 = (0.7 + Math.random() * 0.5).toFixed(2);
+                const dur2 = (0.5 + Math.random() * 0.4).toFixed(2);
+                const flickX1 = (x + 0.8).toFixed(1);
+                const flickX2 = (x - 0.5).toFixed(1);
+                const flickX3 = (x + 0.3).toFixed(1);
+
+                g.insertAdjacentHTML('beforeend', `
+      <rect x="${x - 2}" y="${baseY - 22}" width="4" height="18" rx="2" fill="${color}"/>
+      <g id="candle_${i}">
+        <ellipse cx="${x}" cy="${baseY - 27}" rx="2.5" ry="5" fill="#F5B042" opacity="0.9">
+          <animate attributeName="ry" values="5;6;4.5;5.5;5" dur="${dur1}s" repeatCount="indefinite"/>
+          <animate attributeName="cx" values="${x};${flickX1};${flickX2};${flickX3};${x}" dur="${dur2}s" repeatCount="indefinite"/>
+        </ellipse>
+        <ellipse cx="${x}" cy="${baseY - 27}" rx="1.2" ry="2.5" fill="#FDE080" opacity="0.95">
+          <animate attributeName="ry" values="2.5;3;2;2.8;2.5" dur="${(parseFloat(dur1) * 0.9).toFixed(2)}s" repeatCount="indefinite"/>
+        </ellipse>
+      </g>
+    `);
+            }
+        }
+
+        // Rebuild candles after DOM ready
+        document.addEventListener('DOMContentLoaded', buildCandles);
+
+        // ─────────────────────────────────────────────
+        // START
+        // ─────────────────────────────────────────────
+        window.addEventListener('load', () => {
+            buildCandles();
+            onSceneEnter(1);
+        });
+
+        // ─────────────────────────────────────────────
+        // NAVIGATION LOGIC
+        // ─────────────────────────────────────────────
+        const navTrigger = document.getElementById('navTrigger');
+        const navPanel = document.getElementById('navPanel');
+        const navOverlay = document.getElementById('navOverlay');
+        const navClose = document.getElementById('navClose');
+
+        function toggleNav() {
+            navPanel.classList.toggle('open');
+            navOverlay.classList.toggle('open');
+        }
+
+        function closeNav() {
+            navPanel.classList.remove('open');
+            navOverlay.classList.remove('open');
+        }
+
+        navTrigger.addEventListener('click', toggleNav);
+        navClose.addEventListener('click', closeNav);
+        navOverlay.addEventListener('click', closeNav);
+
+        function jumpToScene(n) {
+            isManualMode = true;
+            if (autoAdvanceTimeout) clearTimeout(autoAdvanceTimeout);
+            closeNav();
+            goToScene(n);
+            handleMusicForScene(n);
+        }
+    </script>
+</body>
+
+</html>
